@@ -4,7 +4,7 @@
 
 {% block main %}
     <h1>{{ poll.subject }}</h1>
-    <p>{{ poll.desc }}</p>
+    <p>{{ poll.desc|linebreaksbr }}</p>
 
     <ul>
         {% for option in option_list %}
