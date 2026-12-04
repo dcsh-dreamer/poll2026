@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block main %}
+    <h1>投票主題列表</h1>
+    <ul>
+        {% for poll in poll_list %}
+        <li>{{ poll.created }} <a href="{% url 'pv' poll.id %}">{{ poll.subject }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}
