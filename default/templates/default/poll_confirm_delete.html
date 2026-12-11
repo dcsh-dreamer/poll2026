@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block main %}
+<h1>刪除投票主題</h1>
+
+確定要刪除「{{ poll.subject }}」嗎？
+
+<p>
+{{ poll.desc|linebreaksbr }}
+</p>
+
+<form action="" method="post">
+    {% csrf_token %}
+    <input type="submit" value="確認刪除">
+</form>
+{% endblock main %}

@@ -9,6 +9,7 @@
             {{ poll.created }} 
             <a href="{% url 'pv' poll.id %}">{{ poll.subject }}</a>
             | <a href="{% url 'pe' poll.id %}">修改</a>
+            | <a href="{% url 'pd' poll.id %}">刪除</a>
         </li>
         {% endfor %}
     </ul>

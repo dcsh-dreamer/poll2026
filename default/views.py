@@ -45,3 +45,18 @@ class PollEdit(UpdateView):
 
     def get_success_url(self):
         return reverse_lazy('pv', kwargs={'pk': self.object.id})
+
+class PollDelete(DeleteView):
+    model = Poll
+    success_url = reverse_lazy('pl')    # 刪完之後要去投票主題列表
+
+class OptionCreate(CreateView):
+    model = Option
+    fields = ['title']
+
+    def get_success_url(self):
+        return reverse_lazy('pv', kwargs={'pk': self.object.poll_id})
+    
+    def form_valid(self, form):
+        form.instance.poll_id = self.kwargs['pk']
+        return super().form_valid(form)

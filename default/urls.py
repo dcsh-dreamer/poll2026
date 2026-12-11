@@ -1,5 +1,6 @@
 from django.urls import path
-from .views import poll_list, PollList, PollView, PollVote, PollCreate, PollEdit
+# from .views import poll_list, PollList, PollView, PollVote, PollCreate, PollEdit, PollDelete
+from .views import *
 
 urlpatterns = [
     # path("", poll_list),
@@ -8,4 +9,7 @@ urlpatterns = [
     path("vote/<int:oid>/", PollVote.as_view(), name="vote"),
     path("new/", PollCreate.as_view(), name="pc"),  # poll_create
     path("<int:pk>/edit/", PollEdit.as_view(), name="pe"), 
+    path("<int:pk>/delete/", PollDelete.as_view(), name="pd"), 
+    path("<int:pk>/new/", OptionCreate.as_view(), name="oc"), 
+
 ]
