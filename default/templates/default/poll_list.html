@@ -5,7 +5,11 @@
     <a href="{% url 'pc' %}">新增投票主題</a>
     <ul>
         {% for poll in poll_list %}
-        <li>{{ poll.created }} <a href="{% url 'pv' poll.id %}">{{ poll.subject }}</a></li>
+        <li>
+            {{ poll.created }} 
+            <a href="{% url 'pv' poll.id %}">{{ poll.subject }}</a>
+            | <a href="{% url 'pe' poll.id %}">修改</a>
+        </li>
         {% endfor %}
     </ul>
 {% endblock %}

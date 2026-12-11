@@ -4,6 +4,7 @@
 
 {% block main %}
     <h1>{{ poll.subject }}</h1>
+    <a href="{% url 'pe' poll.id %}">修改</a>
     <p>{{ poll.desc|linebreaksbr }}</p>
 
     <ul>
