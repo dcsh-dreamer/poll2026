@@ -11,7 +11,11 @@
 
     <ul>
         {% for option in option_list %}
-        <li><a href="{% url 'vote' option.id %}">{{ option.title }}</a> - {{ option.votes }} 票</li>
+        <li>
+            <a href="{% url 'vote' option.id %}">{{ option.title }}</a> - {{ option.votes }} 票
+            | <a href="{% url 'oe' poll.id option.id %}">修改</a>
+            | <a href="{% url 'od' poll.id option.id %}">刪除</a>
+        </li>
         {% endfor %}
     </ul>
 
